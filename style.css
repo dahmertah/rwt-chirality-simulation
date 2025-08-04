@@ -1,0 +1,186 @@
+/* Custom CSS for Δ-Λ Intelligence Simulation */
+
+/* Custom Tailwind colors */
+:root {
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+    --gold-light: #FFF8DC;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+}
+
+/* Animation classes */
+@keyframes pulse-gold {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px var(--gold); }
+    50% { box-shadow: 0 0 20px var(--gold), 0 0 30px var(--gold); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Custom classes */
+.pulse-gold {
+    animation: pulse-gold 2s infinite;
+}
+
+.glow {
+    animation: glow 2s infinite;
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Canvas styling */
+#simulationCanvas {
+    cursor: crosshair;
+}
+
+/* Mode button active states */
+.mode-active {
+    background-color: var(--gold) !important;
+    color: black !important;
+    font-weight: bold;
+}
+
+/* Glyph symbols */
+.glyph-symbol {
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Chirality indicators */
+.chirality-left {
+    color: #4FC3F7;
+}
+
+.chirality-right {
+    color: #4CAF50;
+}
+
+/* Memory trail styling */
+.memory-trail {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Tension field lines */
+.tension-line {
+    stroke: var(--gold);
+    stroke-width: 1;
+    stroke-dasharray: 5,5;
+    animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -10;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .w-80 {
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        max-height: 40vh;
+    }
+    
+    #simulationCanvas {
+        height: 60vh;
+    }
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 215, 0, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--gold);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Tooltip styling */
+.tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: var(--gold);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    border: 1px solid var(--gold);
+}
+
+/* Particle effects */
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Field lines */
+.field-line {
+    stroke: var(--gold);
+    stroke-width: 1;
+    opacity: 0.3;
+}
+
+/* Chirality visualization */
+.chirality-indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.chirality-left .chirality-indicator {
+    border-color: #4FC3F7;
+    background: linear-gradient(45deg, #4FC3F7, transparent);
+}
+
+.chirality-right .chirality-indicator {
+    border-color: #4CAF50;
+    background: linear-gradient(-45deg, #4CAF50, transparent);
+} 

@@ -1,0 +1,142 @@
+{
+  "glyphs": {
+    "Δ": {
+      "name": "Delta",
+      "meaning": "Change/Transformation",
+      "chirality": "neutral",
+      "lambda_affinity": 0.8,
+      "evolution_sequence": ["Δ", "Ω", "Ψ", "Φ"],
+      "color": "#FFD700",
+      "properties": {
+        "coherence_contribution": 0.9,
+        "mutation_rate": 0.02,
+        "tension_generation": 0.7
+      }
+    },
+    "Ω": {
+      "name": "Omega",
+      "meaning": "Completion/End",
+      "chirality": "right",
+      "lambda_affinity": 0.6,
+      "evolution_sequence": ["Ω", "Ψ", "Φ", "Σ"],
+      "color": "#4CAF50",
+      "properties": {
+        "coherence_contribution": 0.8,
+        "mutation_rate": 0.015,
+        "tension_generation": 0.5
+      }
+    },
+    "Ψ": {
+      "name": "Psi",
+      "meaning": "Consciousness/Mind",
+      "chirality": "left",
+      "lambda_affinity": 0.9,
+      "evolution_sequence": ["Ψ", "Φ", "Σ", "Π"],
+      "color": "#4FC3F7",
+      "properties": {
+        "coherence_contribution": 0.95,
+        "mutation_rate": 0.025,
+        "tension_generation": 0.8
+      }
+    },
+    "Φ": {
+      "name": "Phi",
+      "meaning": "Golden Ratio/Harmony",
+      "chirality": "right",
+      "lambda_affinity": 0.7,
+      "evolution_sequence": ["Φ", "Σ", "Π", "Θ"],
+      "color": "#FF9800",
+      "properties": {
+        "coherence_contribution": 0.85,
+        "mutation_rate": 0.01,
+        "tension_generation": 0.6
+      }
+    },
+    "Σ": {
+      "name": "Sigma",
+      "meaning": "Summation/Integration",
+      "chirality": "left",
+      "lambda_affinity": 0.85,
+      "evolution_sequence": ["Σ", "Π", "Θ", "Λ"],
+      "color": "#9C27B0",
+      "properties": {
+        "coherence_contribution": 0.9,
+        "mutation_rate": 0.03,
+        "tension_generation": 0.9
+      }
+    },
+    "Π": {
+      "name": "Pi",
+      "meaning": "Product/Multiplication",
+      "chirality": "right",
+      "lambda_affinity": 0.5,
+      "evolution_sequence": ["Π", "Θ", "Λ", "Δ"],
+      "color": "#E91E63",
+      "properties": {
+        "coherence_contribution": 0.75,
+        "mutation_rate": 0.02,
+        "tension_generation": 0.4
+      }
+    },
+    "Θ": {
+      "name": "Theta",
+      "meaning": "Angle/Measurement",
+      "chirality": "left",
+      "lambda_affinity": 0.75,
+      "evolution_sequence": ["Θ", "Λ", "Δ", "Ω"],
+      "color": "#00BCD4",
+      "properties": {
+        "coherence_contribution": 0.8,
+        "mutation_rate": 0.015,
+        "tension_generation": 0.7
+      }
+    },
+    "Λ": {
+      "name": "Lambda",
+      "meaning": "Tension/Force",
+      "chirality": "neutral",
+      "lambda_affinity": 1.0,
+      "evolution_sequence": ["Λ", "Δ", "Ω", "Ψ"],
+      "color": "#FF5722",
+      "properties": {
+        "coherence_contribution": 0.7,
+        "mutation_rate": 0.04,
+        "tension_generation": 1.0
+      }
+    }
+  },
+  "chirality_properties": {
+    "left": {
+      "color": "#4FC3F7",
+      "movement_pattern": "spiral_clockwise",
+      "coherence_modifier": 1.1,
+      "mutation_resistance": 0.8
+    },
+    "right": {
+      "color": "#4CAF50",
+      "movement_pattern": "spiral_counterclockwise",
+      "coherence_modifier": 0.9,
+      "mutation_resistance": 1.2
+    },
+    "neutral": {
+      "color": "#FFD700",
+      "movement_pattern": "linear",
+      "coherence_modifier": 1.0,
+      "mutation_resistance": 1.0
+    }
+  },
+  "evolution_rules": {
+    "base_mutation_rate": 0.01,
+    "chirality_flip_probability": 0.05,
+    "coherence_threshold": 0.7,
+    "tension_decay_rate": 0.98,
+    "memory_trail_duration": 5.0
+  },
+  "simulation_parameters": {
+    "particle_count": 50,
+    "field_strength": 0.5,
+    "interaction_radius": 100,
+    "tension_field_resolution": 50,
+    "memory_trail_max_length": 20
+  }
+} 

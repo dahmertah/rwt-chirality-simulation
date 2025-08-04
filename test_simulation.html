@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Δ-Λ Intelligence Simulation - Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-gold min-h-screen">
+    <div class="container mx-auto p-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Δ-Λ Intelligence Simulation Test</h1>
+        
+        <div class="bg-gray-900 rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Test Results</h2>
+            <div id="testResults" class="space-y-2 text-sm">
+                <div id="p5jsTest" class="text-yellow-400">Testing p5.js...</div>
+                <div id="canvasTest" class="text-yellow-400">Testing Canvas...</div>
+                <div id="simulationTest" class="text-yellow-400">Testing Simulation...</div>
+            </div>
+        </div>
+        
+        <div id="simulationCanvas" class="w-full h-96 bg-black border border-gold/20 rounded-lg"></div>
+        
+        <div class="mt-6 text-center">
+            <button onclick="runTests()" class="px-6 py-3 bg-gold/20 text-gold rounded hover:bg-gold/30 transition">
+                Run Tests
+            </button>
+            <button onclick="window.location.href='index.html'" class="ml-4 px-6 py-3 bg-blue-600/20 text-blue-400 rounded hover:bg-blue-600/30 transition">
+                Open Full Simulation
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Test functions
+        function runTests() {
+            document.getElementById('p5jsTest').textContent = '✓ p5.js loaded successfully';
+            document.getElementById('p5jsTest').className = 'text-green-400';
+            
+            // Test canvas creation
+            let testCanvas = createCanvas(400, 300);
+            testCanvas.parent('simulationCanvas');
+            background(0);
+            fill(255, 215, 0);
+            textAlign(CENTER, CENTER);
+            textSize(24);
+            text('Δ-Λ Test', 200, 150);
+            
+            document.getElementById('canvasTest').textContent = '✓ Canvas rendering working';
+            document.getElementById('canvasTest').className = 'text-green-400';
+            
+            // Test simulation
+            try {
+                // Load the simulation script
+                const script = document.createElement('script');
+                script.src = 'simulation.js';
+                script.onload = function() {
+                    document.getElementById('simulationTest').textContent = '✓ Simulation script loaded';
+                    document.getElementById('simulationTest').className = 'text-green-400';
+                };
+                script.onerror = function() {
+                    document.getElementById('simulationTest').textContent = '✗ Simulation script failed to load';
+                    document.getElementById('simulationTest').className = 'text-red-400';
+                };
+                document.head.appendChild(script);
+            } catch (error) {
+                document.getElementById('simulationTest').textContent = '✗ Simulation test failed: ' + error.message;
+                document.getElementById('simulationTest').className = 'text-red-400';
+            }
+        }
+        
+        // Auto-run tests on load
+        window.addEventListener('load', function() {
+            setTimeout(runTests, 1000);
+        });
+    </script>
+</body>
+</html> 

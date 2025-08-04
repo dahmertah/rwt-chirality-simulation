@@ -1,0 +1,40 @@
+{
+  "name": "delta-lambda-intelligence-simulation",
+  "version": "1.0.0",
+  "description": "Interactive Δ-Λ Intelligence Simulation for RWT Chirality Research",
+  "main": "index.html",
+  "scripts": {
+    "start": "python start_server.py",
+    "serve": "python -m http.server 8000",
+    "dev": "python start_server.py"
+  },
+  "keywords": [
+    "consciousness",
+    "chirality",
+    "simulation",
+    "mathematics",
+    "rwt",
+    "delta-lambda",
+    "intelligence",
+    "particle-system",
+    "visualization"
+  ],
+  "author": "RWT Research Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rwt-research/delta-lambda-intelligence"
+  },
+  "dependencies": {
+    "p5.js": "^1.7.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 

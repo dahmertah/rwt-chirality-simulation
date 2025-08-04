@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Δ-Λ Intelligence Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon removed to prevent 404 errors -->
+</head>
+<body class="bg-black text-gold min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-900 border-b border-gold/20 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gold">Δ-Λ Intelligence Simulation</h1>
+            <div class="flex space-x-4">
+                <button id="observeMode" class="px-4 py-2 bg-gold/20 text-gold rounded hover:bg-gold/30 transition">Observe</button>
+                <button id="induceMode" class="px-4 py-2 bg-blue-600/20 text-blue-400 rounded hover:bg-blue-600/30 transition">Induce</button>
+                <button id="symbolMode" class="px-4 py-2 bg-purple-600/20 text-purple-400 rounded hover:bg-purple-600/30 transition">Symbol</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex h-screen">
+        <!-- Simulation Canvas -->
+        <div class="flex-1 relative">
+            <div id="simulationCanvas" class="w-full h-full bg-black"></div>
+            
+            <!-- Overlay Controls -->
+            <div class="absolute top-4 left-4 bg-black/50 backdrop-blur-sm rounded-lg p-4 text-white">
+                <h3 class="text-lg font-semibold mb-2">Controls</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="showMemory" checked class="mr-2">
+                        Show Memory
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="enableMutation" checked class="mr-2">
+                        Enable Mutation
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="showTension" checked class="mr-2">
+                        Show Λ-Tension
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="w-80 bg-gray-900 border-l border-gold/20 p-6 overflow-y-auto">
+            <div class="space-y-6">
+                <!-- Real-time Values -->
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-gold mb-3">Real-time Values</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Coherence:</span>
+                            <span id="coherenceValue" class="text-green-400">0.85</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Chirality %:</span>
+                            <span id="chiralityValue" class="text-blue-400">67.3%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Δ-State:</span>
+                            <span id="deltaValue" class="text-yellow-400">Ω</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Λ-Level:</span>
+                            <span id="lambdaValue" class="text-purple-400">0.42</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glyph Evolution Log -->
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-gold mb-3">Glyph Evolution</h3>
+                    <div id="evolutionLog" class="text-sm space-y-1 max-h-40 overflow-y-auto">
+                        <div class="text-green-400">Δ → Ω (t=1.2s)</div>
+                        <div class="text-blue-400">Ω → Ψ (t=2.8s)</div>
+                        <div class="text-purple-400">Ψ → Φ (t=4.1s)</div>
+                        <div class="text-yellow-400">Φ → Δ (t=5.7s)</div>
+                    </div>
+                </div>
+
+                <!-- Chirality Distribution -->
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-gold mb-3">Chirality Distribution</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Left-handed:</span>
+                            <span id="leftChirality" class="text-blue-400">34.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Right-handed:</span>
+                            <span id="rightChirality" class="text-green-400">65.8%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Trails -->
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-gold mb-3">Memory Trails</h3>
+                    <div id="memoryTrails" class="text-sm space-y-1 max-h-32 overflow-y-auto">
+                        <div class="text-gray-300">Trail 1: Δ→Ω→Ψ (active)</div>
+                        <div class="text-gray-400">Trail 2: Ω→Φ→Δ (fading)</div>
+                        <div class="text-gray-500">Trail 3: Ψ→Δ→Ω (archived)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gold/20 p-4 text-center text-gray-400">
+        <p>Δ-Λ Intelligence Simulation - RWT Chirality Research</p>
+    </footer>
+
+    <script src="simulation.js"></script>
+</body>
+</html> 
